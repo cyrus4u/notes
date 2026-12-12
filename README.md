@@ -11,7 +11,7 @@ A small Flutter task-list app built **twice** with the same UI, model, and stora
 
 | Empty list | Tasks added | Duplicate warning |
 |---|---|---|
-| ![Empty](docs/screenshots/empty.png) | ![Tasks](docs/screenshots/tasks.png) | ![Duplicate](docs/screenshots/duplicate.png) |
+| ![Empty list](images/empty.png) | ![Tasks added](images/tasks.png) | ![Duplicate warning](images/warning.png) |
 
 ## ✨ Features
 
