@@ -1,9 +1,9 @@
-
-
 import 'package:flutter/material.dart';
 
 // Provides Flutter widgets for working with Cubit and Bloc.
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:notes/bloc/tasks_bloc.dart';
+import 'package:notes/bloc/tasks_event.dart';
 import 'package:notes/cubit/tasks_cubit.dart';
 import 'package:notes/task_repository.dart';
 import 'package:notes/task_state.dart';
@@ -137,6 +137,9 @@ class _TasksPageState extends State<TasksPage> {
                   // Adds a button inside the right side of the TextField.
                   suffixIcon: IconButton(
                     icon: const Icon(Icons.add),
+                    // Tooltip shown when the user
+                    // long-presses or hovers over the icon.
+                    tooltip: 'Add task',
 
                     // Calls _submit when the add button is pressed.
                     // Add a task by pressing the + button.
@@ -203,6 +206,9 @@ class _TasksPageState extends State<TasksPage> {
                         // Displays the delete button on the right.
                         trailing: IconButton(
                           icon: const Icon(Icons.delete_outline),
+                          // Tooltip displayed when hovering
+                          //                 // or long-pressing the button.
+                          tooltip: 'Remove task',
 
                           // Asks the Cubit to remove this task
                           // using its unique ID.
