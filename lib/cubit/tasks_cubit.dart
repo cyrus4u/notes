@@ -1,4 +1,3 @@
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notes/task_repository.dart';
 import 'package:notes/task_state.dart';
@@ -9,19 +8,14 @@ import '../task.dart';
 // TasksCubit manages the tasks in our app.
 // It can add, complete, and remove tasks.
 class TasksCubit extends Cubit<TasksState> {
-  // Constructor of TasksCubit.
-  // It receives a TaskRepository object from outside.
-  TasksCubit(TaskRepository repository)
-    // The colon starts the initializer list.
-    // Assign the received repository to this Cubit's private field.
-    : _repository = repository,
-
-      // Call the parent Cubit constructor.
-      // Cubit requires an initial state when it is created.
-      //
-      // Load the previously saved tasks from the repository
-      // and use them to create the initial TasksState.
-      super(TasksState(tasks: repository.loadTasks()));
+  /// Creates the cubit and loads the saved tasks as the initial state.
+  ///
+  /// `this._repository` receives the repository and assigns it
+  /// directly to the private field.
+  TasksCubit(this._repository)
+    // Cubit requires an initial state, so pass it to the parent
+    // constructor, filled with the previously saved tasks.
+    : super(TasksState(tasks: _repository.loadTasks()));
 
   // Stores the repository so this Cubit can use it later
   // to save tasks or load data when needed.

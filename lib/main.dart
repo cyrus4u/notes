@@ -207,7 +207,7 @@ class _TasksPageState extends State<TasksPage> {
                         trailing: IconButton(
                           icon: const Icon(Icons.delete_outline),
                           // Tooltip displayed when hovering
-                          //                 // or long-pressing the button.
+                          // or long-pressing the button.
                           tooltip: 'Remove task',
 
                           // Asks the Cubit to remove this task

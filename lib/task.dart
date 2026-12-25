@@ -28,7 +28,14 @@ class Task extends Equatable {
     title: title, // Keep the same task title.
     isDone: isDone ?? this.isDone, // Use the new value if provided.
   );
+
+  /// Converts this task to a JSON-compatible map, e.g. for local storage.
   Map<String, dynamic> toJson() => {'id': id, 'title': title, 'isDone': isDone};
+
+  /// Creates a task from a map produced by [toJson].
+  ///
+  /// [isDone] defaults to `false` if missing. A missing or wrongly typed
+  /// `id` or `title` throws a [TypeError].
 
   factory Task.fromJson(Map<String, dynamic> json) => Task(
     id: json['id'] as String,
